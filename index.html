@@ -199,6 +199,14 @@ img,svg{max-width:100%}
 }
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 
+.top3-head{font-size:1.35rem;text-align:center;margin:22px 0 10px}
+.top3{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.top3 li{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1.15rem}
+.top3 li.me{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.top3 .medal{font-size:1.5rem;line-height:1}
+.top3 .nm{flex:1;font-weight:700}
+.top3 .pts{font-family:"Secular One",sans-serif;color:var(--gold)}
+
 /* player */
 .player{max-width:520px;margin:0 auto;padding:20px 18px 32px;min-height:100%;display:flex;flex-direction:column}
 .player .who{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:14px}
@@ -318,12 +326,12 @@ const GAME_ID = "hanukkah";
 (function(){
   // ---------- questions ----------
   const BASE = [
-    { art: { emoji: "🫙" }, text: "לפי המסורת, לכמה זמן הספיק השמן בפך שנמצא בבית המקדש?", answer: "a1", options: [
-      { id: "a1", label: "ליום אחד" },
-      { id: "a2", label: "לשלושה ימים" },
-      { id: "a3", label: "לשבוע" },
-      { id: "a4", label: "לשמונה ימים" } ],
-      fact: "הפך הספיק ליום אחד בלבד, והנס הוא שהמנורה דלקה שמונה ימים." },
+    { art: { emoji: "🫙" }, text: "לפי המסורת, כמה ימים דלקה המנורה בבית המקדש משמן הפך הקטן?", answer: "a4", options: [
+      { id: "a1", label: "יום אחד" },
+      { id: "a2", label: "שלושה ימים" },
+      { id: "a3", label: "שבוע" },
+      { id: "a4", label: "שמונה ימים" } ],
+      fact: "בפך היה שמן ליום אחד בלבד, והנס הוא שהמנורה דלקה ממנו שמונה ימים." },
 
     { art: { emoji: "🍩" }, poll: true, text: "נחשו מה רוב החדר יבחר: איזה מילוי סופגנייה מנצח?", options: [
       { id: "s1", label: "ריבת תות" },
@@ -1168,6 +1176,14 @@ const GAME_ID = "hanukkah";
         medal ? h("div", { class: "phone-medal pop" }, medal) : null,
         h("div", { class: "big-pts pop" }, pos ? `#${pos}` : "–"),
         h("p", null, `מתוך ${list.length} משתתפים`)));
+      if (list.length){
+        box.append(
+          h("h2", { class: "top3-head" }, state.phase === "final" ? "הפודיום" : "שלושת המובילים"),
+          h("ol", { class: "top3" }, list.slice(0, 3).map((p, i) => h("li", { class: "pop" + (p.pid === me.pid ? " me" : "") },
+            h("span", { class: "medal" }, ["🥇", "🥈", "🥉"][i]),
+            h("span", { class: "nm" }, p.name),
+            h("span", { class: "pts" }, String(p.score))))));
+      }
       return box;
     }
     return box;
